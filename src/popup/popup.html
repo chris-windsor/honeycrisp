@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="site"><img id="favicon" alt=""><span id="siteName">—</span></div>
+    <input id="search" type="search" placeholder="Search a site, e.g. github.com" autocomplete="off" spellcheck="false">
+  </header>
+
+  <!-- Pairing -->
+  <section id="vPair" class="view" hidden>
+    <div class="empty">
+      <img class="appicon" src="../icons/icon128.png" alt="">
+      <h2>Connect to Passwords</h2>
+      <p id="pairMsg">Click Connect. A six-digit code appears in a macOS notification; type it here.</p>
+      <div id="pinRow" hidden><input id="pin" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off"></div>
+      <button id="pairBtn" class="primary">Connect</button>
+      <p class="err" id="pairErr"></p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <section id="vMain" class="view" hidden>
+    <div id="codesBox" class="group" hidden>
+      <h3>Verification codes</h3>
+      <ul id="codes"></ul>
+    </div>
+    <div class="group">
+      <h3 id="loginsTitle">Passwords</h3>
+      <ul id="logins"></ul>
+      <p id="noLogins" class="muted" hidden>No saved passwords for this site.</p>
+    </div>
+    <div id="hmeBox" class="group" hidden>
+      <h3>Hide My Email <button class="hlink" id="hmeManage">Manage</button></h3>
+      <ul id="hmeSite"></ul>
+    </div>
+  </section>
+
+  <!-- New login -->
+  <section id="vNew" class="view" hidden>
+    <h3 class="title"><button class="back" data-back>‹</button>New password</h3>
+    <form id="newForm" class="form">
+      <label>Website<input id="nSite" required spellcheck="false"></label>
+      <label>User name
+        <div class="pw"><input id="nUser" spellcheck="false" autocomplete="off" placeholder="Optional"><button type="button" id="hmeBtn" title="Use a new Hide My Email address">✉︎</button></div>
+      </label>
+      <label>Password
+        <div class="pw"><input id="nPass" required spellcheck="false" autocomplete="off"><button type="button" id="regen" title="New suggestion">↻</button><button type="button" id="optBtn" title="Password options">⚙︎</button></div>
+        <span class="muted small" id="pwNote"></span>
+      </label>
+      <div id="pwOpts" class="opts" hidden>
+        <div class="seg"><button type="button" data-style="auto">Automatic</button><button type="button" data-style="custom">Custom</button></div>
+        <p class="muted small" id="autoHelp">Uses the site's password rules (from the page, or Apple's list of known site rules) and its field limits. Otherwise Safari style: xxxxxx-xxxxxx-xxxxxx.</p>
+        <div id="customOpts">
+          <label class="range">Length <input type="range" id="oLen" min="6" max="64"><span id="oLenV" class="mono small"></span></label>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="oUpper"> A–Z</label>
+            <label class="check"><input type="checkbox" id="oLower"> a–z</label>
+            <label class="check"><input type="checkbox" id="oDigit"> 0–9</label>
+            <label class="check"><input type="checkbox" id="oSpecial"> Symbols</label>
+          </div>
+          <label>Allowed symbols<input id="oSpecialChars" spellcheck="false" autocomplete="off" class="secret"></label>
+          <p class="muted small">Remembered for <span id="optSite"></span>.</p>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="nFill" checked> Fill into this page after saving</label>
+      <button class="primary" type="submit">Save</button>
+      <button type="button" class="link" id="viaSheet">Add notes or more in Passwords…</button>
+      <p class="err" id="newErr"></p>
+    </form>
+  </section>
+
+  <!-- Add verification code -->
+  <section id="vOtp" class="view" hidden>
+    <h3 class="title"><button class="back" data-back>‹</button>Add verification code</h3>
+    <div class="form">
+      <button id="scanBtn" class="primary">Scan this tab for a QR code</button>
+      <p class="muted small">Or upload a screenshot, or paste a setup key / otpauth:// link.</p>
+      <div class="row2"><input id="otpPaste" placeholder="otpauth://totp/… or setup key" spellcheck="false" autocomplete="off"><label class="file" title="Choose an image">🖼<input type="file" id="otpFile" accept="image/*" hidden></label></div>
+      <div id="otpDetails" hidden>
+        <label>Account<input id="oAccount" spellcheck="false"></label>
+        <label>Issuer / website<input id="oIssuer" spellcheck="false"></label>
+        <div class="preview"><span class="mono" id="oPreview">——— ———</span><span class="muted small" id="oPreviewSub"></span></div>
+        <button id="otpSave" class="primary">Add to Passwords</button>
+      </div>
+      <p class="err" id="otpErr"></p>
+      <p class="ok" id="otpOk"></p>
+    </div>
+  </section>
+
+  <footer id="actions" hidden>
+    <button id="goNew">＋ New password</button>
+    <button id="goOtp">⌗ Add code</button>
+    <button id="openApp" title="Open the Passwords app">↗</button>
+    <button id="openSettings" title="Settings">⚙︎</button>
+  </footer>
+  <div id="toast" hidden></div>
+  <script src="../lib/jsQR.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

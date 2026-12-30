@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>pwx save test</title>
+<style>body{font:15px system-ui;max-width:420px;margin:40px auto}form{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid #ddd;border-radius:12px;margin-bottom:24px}input{padding:9px;font-size:15px;border:1px solid #bbb;border-radius:8px}</style></head><body>
+<p>Throwaway logins for <b>localhost</b>. Delete them from Passwords afterwards.</p>
+<form action="saved.html" method="get" onsubmit="this.querySelector('[name=password]').name='p'">
+  <b>Sign in</b>
+  <input name="username" autocomplete="username" placeholder="Email" value="pwx-test@example.com">
+  <input name="password" type="password" autocomplete="current-password" placeholder="Password">
+  <button>Sign in</button>
+</form>
+<form action="saved.html" method="get" onsubmit="this.querySelectorAll('[type=password]').forEach(i=>i.name='')">
+  <b>Create account</b>
+  <input name="email" type="email" autocomplete="username" placeholder="Email" value="pwx-new@example.com">
+  <input type="password" autocomplete="new-password" placeholder="New password">
+  <input type="password" autocomplete="new-password" placeholder="Confirm">
+  <button>Create account</button>
+</form>
+</body></html>

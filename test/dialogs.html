@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>pwx dialogs</title>
+<style>body{font:14px system-ui;margin:20px}input{display:block;margin:6px 0;padding:8px;width:240px}
+.box{border:1px solid #bbb;border-radius:10px;padding:14px;background:#fff;width:290px;height:110px}
+.clip{overflow:hidden;transform:translateX(20px)}</style>
+<script>
+// Dialogs that close on outside clicks, each a different way. The panel must fill without closing any.
+window.chrome = { storage: { local: { get: async () => ({}) } }, runtime: { lastError: null, onMessage: { addListener() {} },
+  sendMessage(m, cb) { const r = { logins: { state: 'ready', logins: [{ username: 'chris@example.com', site: 'example.com' }, { username: 'second@example.com', site: 'example.com' }] }, password: { username: m.username, password: 'hunter2-Secret' } }[m.type] || {}; setTimeout(() => cb(r), 20); } } };
+</script>
+<script src="../src/content/early.js"></script></head><body>
+<p id="status"></p><div id="stage"></div>
+<script>
+const kind = new URLSearchParams(location.search).get('kind') || 'backdrop';
+const form = '<form onsubmit="event.preventDefault()"><input name="username" autocomplete="username" placeholder="Email"><input type="password" autocomplete="current-password" placeholder="Password"></form>';
+const stage = document.getElementById('stage');
+window.seen = []; // pointer events the page saw
+const closed = (why) => { document.getElementById('status').textContent = 'CLOSED: ' + why; window.closedBy = why; };
+for (const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) window.addEventListener(t, (e) => seen.push(t + ':' + e.target.nodeName), true);
+if (kind === 'backdrop' || kind === 'closedby') { // native modal; closes on backdrop click
+  stage.innerHTML = `<dialog class="box clip" ${kind === 'closedby' ? 'closedby="any"' : ''}>${form}</dialog>`;
+  const d = stage.firstChild; d.showModal(); d.onclose = () => closed('close event');
+  if (kind === 'backdrop') d.onclick = (e) => { const r = d.getBoundingClientRect(); if (e.clientY > r.bottom || e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) d.close(); };
+} else if (kind === 'popover') { // native light dismiss
+  stage.innerHTML = `<div popover class="box">${form}</div>`;
+  const d = stage.firstChild; d.showPopover(); d.ontoggle = (e) => e.newState === 'closed' && closed('light dismiss');
+} else { // script libraries: outside pointerdown/click on window or document, body pointer-events off, siblings inert
+  stage.innerHTML = `<div role="dialog" class="box clip" style="pointer-events:auto">${form}</div>`;
+  const d = stage.firstChild; document.body.style.pointerEvents = 'none';
+  for (const t of ['pointerdown', 'mousedown', 'click']) window.addEventListener(t, (e) => { const r = d.getBoundingClientRect(); if (!d.contains(e.target) || e.clientY > r.bottom) { closed('outside ' + t); d.remove(); } }, true);
+  d.addEventListener('focusout', (e) => { if (!d.contains(e.relatedTarget)) closed('focus left'); });
+}
+</script>
+<script src="../src/content/content.js"></script>
+</body></html>

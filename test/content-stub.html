@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>pwx content stub</title>
+<style>body{font:15px system-ui;max-width:420px;margin:40px auto}form{display:flex;flex-direction:column;gap:10px;margin-bottom:40px;padding:20px;border:1px solid #ddd;border-radius:12px}input{padding:9px;font-size:15px;border:1px solid #bbb;border-radius:8px}</style>
+<script>
+// Stub of the extension APIs (fake data, UI only). Generator is the real one.
+window.__log = [];
+const gen = import('../src/lib/pwgen.js');
+window.chrome = { storage: { local: { get: async () => ({}) } }, runtime: { lastError: null, onMessage: { addListener(f) { window.__listener = f; } },
+  sendMessage(msg, cb) {
+    window.__log.push(msg.type === 'generatePassword' ? { type: msg.type, page: msg.page } : msg.type);
+    (async () => {
+      const r = {
+        logins: { state: 'ready', logins: [{ username: 'chris@example.com', site: 'example.com' }] },
+        password: { username: msg.username, password: 'hunter2-Secret' },
+        codes: { state: 'ready', codes: [] },
+        capture: { offer: true },
+        takeOffer: {},
+        saveViaSheet: { password: 'kitwas-Hobze7-pyqdom', username: 'pwx-new@example.com' },
+        emailSuggestions: new URLSearchParams(location.search).has('signedout')
+          ? { hme: { state: 'signedOut', existing: [], forwardTo: [] }, emails: ['me@example.com', 'work@example.org'] }
+          : { hme: { state: 'ready', candidate: 'quiet_frog_42@icloud.com', existing: [{ email: 'old.alias_9x@icloud.com', label: '127.0.0.1' }] }, emails: ['me@example.com', 'work@example.org'] },
+        createHme: { email: msg.hme || 'quiet_frog_42@icloud.com' },
+        rememberEmails: {},
+        hmeSignIn: { opened: true },
+      }[msg.type] || (msg.type === 'generatePassword' ? (await gen).generate({ page: msg.page }) : {});
+      setTimeout(() => cb(r), 20);
+      // Pretend the user signs in to iCloud in the window, then the address arrives.
+      if (msg.type === 'hmeSignIn') setTimeout(() => window.__listener({ type: 'hmeReady', email: 'fresh_owl_7@icloud.com' }, {}, () => {}), 800);
+    })();
+  } } };
+</script></head><body>
+<form id="login" onsubmit="event.preventDefault()"><b>Sign in</b><input id="u" name="username" autocomplete="username" placeholder="Email"><input id="p" type="password" name="password" placeholder="Password"><button>Sign in</button></form>
+<form id="signup" onsubmit="event.preventDefault()"><b>Create account (legacy rules)</b><input id="e" name="email" type="email" placeholder="Email"><input id="np" type="password" autocomplete="new-password" maxlength="12" passwordrules="required: upper; required: digit; allowed: lower, [!#]; max-consecutive: 2" placeholder="New password"><input type="password" autocomplete="new-password" maxlength="12" placeholder="Confirm"><button>Create</button></form>
+<form id="news" onsubmit="event.preventDefault()"><b>Newsletter</b><input id="nl" type="email" name="email" placeholder="Your email"><button>Subscribe</button></form>
+<script src="../src/content/early.js"></script>
+<script src="../src/content/content.js"></script>
+</body></html>

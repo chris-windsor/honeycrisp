@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Password rules test</title>
+<style>body{font:15px system-ui;max-width:420px;margin:40px auto}form{display:flex;flex-direction:column;gap:10px;margin-bottom:30px;padding:20px;border:1px solid #ddd;border-radius:12px}input{padding:9px;font-size:15px;border:1px solid #bbb;border-radius:8px}small{color:#666}</style>
+<form onsubmit="event.preventDefault()"><b>Legacy site: max 12, upper + digit, only ! or #</b><small>passwordrules + maxlength=12. Expect 12 characters with a capital, a digit, and no symbols other than ! or #.</small>
+<input type="email" autocomplete="username" placeholder="Email">
+<input type="password" autocomplete="new-password" maxlength="12" passwordrules="required: upper; required: digit; allowed: lower, [!#]; max-consecutive: 2" placeholder="New password">
+<input type="password" autocomplete="new-password" maxlength="12" placeholder="Confirm"></form>
+<form onsubmit="event.preventDefault()"><b>Pattern only: 8–10 letters and digits</b><small>pattern="[A-Za-z0-9]{8,10}". Expect 10 letters and digits.</small>
+<input type="email" autocomplete="username" placeholder="Email">
+<input type="password" autocomplete="new-password" pattern="[A-Za-z0-9]{8,10}" placeholder="New password"></form>
+<form onsubmit="event.preventDefault()"><b>No rules</b><small>Expect Safari style: xxxxxx-xxxxxx-xxxxxx.</small>
+<input type="email" autocomplete="username" placeholder="Email">
+<input type="password" autocomplete="new-password" placeholder="New password"></form>

@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><title>pwx passkey harness</title>
+<style>body{font:15px system-ui;max-width:420px;margin:40px auto}input{padding:9px;font-size:15px;border:1px solid #bbb;border-radius:8px;width:100%}</style>
+<script>
+// Stub of the extension APIs with fake vault data, for UI checks only.
+const now = () => Date.now();
+window.chrome = { storage: { local: { get: async () => ({}) } }, runtime: { lastError: null, onMessage: { addListener() {} },
+  sendMessage(msg, cb) {
+    const r = {
+      logins: { state: 'ready', logins: [{ username: 'chris@example.com', site: 'example.com' }, { username: 'admin', site: 'example.com' }] },
+      password: { username: msg.username, password: 'hunter2-Secret' },
+      codes: { state: 'ready', codes: [{ code: '482913', username: 'chris', domain: 'example.com', source: 'totp', label: 'chris · example.com', period: 30, expiresAt: Math.ceil((now() + 1) / 30000) * 30000 }] },
+      generatePassword: { password: 'kitwas-Hobze7-pyqdom' },
+      pendingSave: {},
+    }[msg.type] || {};
+    window.__log = (window.__log || []).concat(msg.type);
+    setTimeout(() => cb(r), 30);
+  } } };
+
+// Fake platform authenticator: "modal" requests resolve after a short delay; conditional ones never resolve on their own.
+window.__calls = [];
+navigator.credentials.get = function (opts) {
+  window.__calls.push({ mediation: opts.mediation || 'optional', activation: navigator.userActivation.isActive });
+  if (window.__cancelNext) { window.__cancelNext = false; return Promise.reject(new DOMException('cancelled', 'NotAllowedError')); }
+  return new Promise((r) => setTimeout(() => r({ id: 'fake-cred', type: 'public-key' }), 50));
+};
+</script>
+<script src="../src/content/passkey-main.js"></script>
+</head><body>
+<input id="u" autocomplete="username webauthn" placeholder="Email or Phone Number">
+<script>
+window.__result = null;
+window.__ac = new AbortController();
+navigator.credentials.get({ mediation: 'conditional', publicKey: { challenge: new Uint8Array(32), rpId: 'idmsa.apple.com' }, signal: window.__ac.signal })
+  .then((c) => (window.__result = 'resolved:' + c.id), (e) => (window.__result = 'rejected:' + e.name));
+</script>
+<script src="../src/content/early.js"></script>
+<script src="../src/content/content.js"></script>
+</body></html>

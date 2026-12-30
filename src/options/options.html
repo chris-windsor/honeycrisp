@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Honey Crisp settings</title>
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <img src="../icons/icon128.png" alt="" class="logo">
+    <div>
+      <h1>Honey Crisp</h1>
+      <p class="muted" id="version"></p>
+    </div>
+  </header>
+
+  <!-- Hide My Email -->
+  <section>
+    <h2>Hide My Email</h2>
+    <div class="card">
+      <label class="row toggle"><span><b>Suggest Hide My Email addresses</b><small>In email boxes and in ＋ New password. Needs iCloud+ and a sign-in to iCloud.com in this browser.</small></span><input type="checkbox" id="hmeEnabled" role="switch"></label>
+      <div class="row" id="icloudRow"><span><b>iCloud</b><small id="icloudState">Checking…</small></span><button id="icloudSignIn" class="btn" hidden>Sign in…</button></div>
+    </div>
+
+    <div class="card" id="hmeCard" hidden>
+      <div class="cardHead">
+        <input type="search" id="hmeSearch" placeholder="Search addresses, labels and sites" autocomplete="off" spellcheck="false">
+        <div class="seg" id="hmeFilter"><button data-f="active" class="on">Active</button><button data-f="inactive">Inactive</button><button data-f="all">All</button></div>
+      </div>
+      <ul id="hmeList" class="list"></ul>
+      <p class="muted pad" id="hmeEmpty" hidden>No addresses.</p>
+      <p class="muted small pad">The label is the site an address is for: the panel offers an address on the sites its label names. Deactivated addresses stop forwarding mail; you can turn them back on, or delete them for good.</p>
+    </div>
+  </section>
+
+  <!-- Emails -->
+  <section>
+    <h2>Emails</h2>
+    <div class="card">
+      <label class="row toggle"><span><b>Turn off the browser's suggestions in email, user name and code boxes</b><small>So they don't cover the Passwords panel. The browser's address and card autofill stay on.</small></span><input type="checkbox" id="quietFields" role="switch"></label>
+      <div class="row col" id="exceptionsRow">
+        <span><b>Except on these sites</b><small>The browser's own suggestions stay on here.</small></span>
+        <div class="chips" id="exceptions"></div>
+        <form id="addException" class="inline"><input id="exceptionInput" placeholder="example.com" spellcheck="false" autocomplete="off"><button class="btn">Add</button></form>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><span><b>Your emails</b><small>Remembered in this browser from forms you've filled and from Passwords. Suggested in email boxes.</small></span><button class="btn subtle" id="clearEmails">Clear all</button></div>
+      <ul id="emailList" class="list"></ul>
+      <p class="muted pad" id="emailsEmpty" hidden>None yet.</p>
+    </div>
+  </section>
+
+  <!-- Password options -->
+  <section>
+    <h2>Password options</h2>
+    <div class="card">
+      <p class="muted small pad">Sites where you chose your own length and characters with ⚙︎. Everywhere else, suggested passwords follow the site's rules.</p>
+      <ul id="pwList" class="list"></ul>
+      <p class="muted pad" id="pwEmpty" hidden>No sites with custom options.</p>
+    </div>
+  </section>
+
+  <!-- Advanced -->
+  <section>
+    <h2>Troubleshooting</h2>
+    <div class="card">
+      <label class="row toggle"><span><b>Detailed log</b><small>Records the conversation with the Passwords helper. Never passwords, user names or codes. Turn it off when you're done.</small></span><input type="checkbox" id="debug" role="switch"></label>
+      <div class="row"><span><b>Log</b><small>Errors and connection changes.</small></span><span class="btns"><button class="btn subtle" id="copyLog">Copy</button><button class="btn subtle" id="showLog">Show</button></span></div>
+      <pre id="log" hidden></pre>
+    </div>
+  </section>
+</main>
+<div id="toast" hidden></div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>pwx QR test</title>
+<style>body{font:15px system-ui;max-width:460px;margin:40px auto;line-height:1.5}code{background:#eee;padding:2px 5px;border-radius:4px}</style></head><body>
+<h2>Add verification code (test)</h2>
+<p>Dummy 2FA setup for <b>pwx-test</b> / <code>test@example.com</code>. Delete it from Passwords afterwards.</p>
+<img src="test-qr.svg" width="240" height="240" alt="test QR">
+<p>Setup key: <code>JBSWY3DPEHPK3PXP</code></p>
+<p>Once it's in Passwords, the code below should match what the extension and Passwords show:</p>
+<p style="font:600 28px ui-monospace,Menlo,monospace" id="c">——————</p>
+<script type="module">
+import { totp } from '../src/lib/otp.js';
+const p = { type: 'totp', secret: 'JBSWY3DPEHPK3PXP', algorithm: 'SHA1', digits: 6, period: 30 };
+const tick = async () => { const r = await totp(p); document.getElementById('c').textContent = `${r.code}  (${Math.ceil((r.expiresAt - Date.now()) / 1000)}s)`; };
+tick(); setInterval(tick, 1000);
+</script>
+</body></html>
